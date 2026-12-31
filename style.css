@@ -1,8 +1,7 @@
-/* ===== 全域視窗化設定（套用米白復古偵探主題配色 + 新版排版與按鈕尺寸） ===== */
+/* ===== 全域視窗化設定（米白復古偵探主題配色 + 新版排版與加粗字體） ===== */
 :root {
   --toolbar-h: 58px;
 
-  /* 舊版主題配色（米白紙張 × 復古報社 × 偵探卷宗） */
   --bg: #f4f1ea;
   --paper: #fffdf8;
   --ink: #1d2329;
@@ -11,7 +10,6 @@
   --accent: #c45535;
   --accent2: #244d61;
 
-  /* 按鈕狀態配色（協調於復古主題） */
   --yellow-bg: #f3c85b;
   --yellow-hover: #f8d87e;
   --yellow-active: #dfb03e;
@@ -81,14 +79,40 @@ button, input {
   letter-spacing: 0.04em;
   cursor: pointer;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
+  user-select: none;
 }
 
 .toolbar-title .en-sub {
   font-size: 0.95rem;
   font-weight: 800;
   color: #e5a15d;
+}
+
+.dev-badge {
+  background: #c45535;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.08em;
+}
+
+.dev-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  background: rgba(29, 35, 41, 0.94);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: var(--shadow-lg);
 }
 
 .toolbar-gear-btn {
@@ -114,7 +138,7 @@ button, input {
   transform: rotate(90deg) scale(0.92);
 }
 
-/* ===== 主視窗區（扣除工具列高度） ===== */
+/* ===== 主視窗區 ===== */
 .app-viewport {
   position: relative;
   margin-top: var(--toolbar-h);
@@ -149,7 +173,7 @@ button, input {
   font-weight: 900;
 }
 
-/* ===== 頁面 1：首頁（遊戲式啟動畫面） ===== */
+/* ===== 頁面 1：首頁 ===== */
 #view-home {
   position: relative;
   overflow: hidden;
@@ -231,7 +255,6 @@ button, input {
   width: min(300px, 82vw);
 }
 
-/* 新版醒目遊戲按鈕（立體陰影 + 加粗字體） */
 .game-btn {
   padding: 15px 28px;
   font-size: 1.15rem;
@@ -318,7 +341,7 @@ button, input {
   background: #efeae0;
 }
 
-/* ===== 頁面 2：選擇頁面（沿用新版 1fr 1fr 滿版排版與按鈕尺寸） ===== */
+/* ===== 頁面 2：站點選擇頁面 ===== */
 #view-select {
   padding: 20px;
 }
@@ -379,7 +402,7 @@ button, input {
 }
 
 .module-tag {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 900;
   opacity: 0.9;
 }
@@ -402,7 +425,6 @@ button, input {
   background: rgba(0, 0, 0, 0.18);
 }
 
-/* 下方第四部分（最終挑戰）區塊 */
 .final-zone {
   width: 100%;
   height: 100%;
@@ -496,7 +518,7 @@ button, input {
   font-weight: 700;
 }
 
-/* ===== 2-1 媒體識讀重要性 ===== */
+/* ===== 第1站 媒體識讀重要性 ===== */
 .m1-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -603,7 +625,7 @@ button, input {
   margin-bottom: 6px;
 }
 
-/* ===== 2-2 相關理論（9 張卡片） ===== */
+/* ===== 第2站 相關理論 ===== */
 .m2-progress-bar-wrap {
   display: flex;
   align-items: center;
@@ -726,7 +748,7 @@ button, input {
   flex-wrap: wrap;
 }
 
-/* ===== 彈窗（Modals） ===== */
+/* ===== 彈窗 ===== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -873,7 +895,7 @@ button, input {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .canvas-lab-head h4 {
@@ -887,6 +909,18 @@ button, input {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--muted);
+}
+
+.canvas-status-line {
+  background: #eef4f7;
+  border: 1px solid #c9dae3;
+  color: var(--accent2);
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  text-align: center;
 }
 
 .canvas-wrap {
@@ -904,8 +938,18 @@ button, input {
   width: 100%;
   max-width: 520px;
   height: auto;
-  aspect-ratio: 520 / 230;
+  aspect-ratio: 520 / 240;
   cursor: pointer;
+}
+
+.canvas-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent2);
 }
 
 .canvas-controls {
@@ -934,6 +978,7 @@ button, input {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .canvas-mini-btn {
