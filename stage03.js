@@ -181,7 +181,7 @@
           {
             code: "I",
             name: "Investigate 查來源",
-            prompt: "仔細看這則貼文的網址是 `tw-milk-refund-free.xyz`，而非品牌官網。這代表？",
+            prompt: "仔細看這則貼文的網址是 tw-milk-refund-free.xyz，而非品牌官網。這代表？",
             options: [
               { text: "這是偽造的可疑網域，幾乎可以確定是釣魚網站", ok: true, msg: "正確！檢查網址網域是識破假官方網站的關鍵技巧。" },
               { text: "品牌為了活動臨時申請短網址很正常", ok: false, msg: "正規企業不會用免費怪異網域要求填寫銀行個資。" },
@@ -554,8 +554,9 @@
   function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved) {
+      if (saved && typeof saved === "object") {
         state = {
+          ...saved,
           progress: { m1: false, m2: false, m3: false, ...(saved.progress || {}) },
           m1Read: Array.isArray(saved.m1Read) ? saved.m1Read : [],
           m2Learned: Array.isArray(saved.m2Learned) ? saved.m2Learned : [],

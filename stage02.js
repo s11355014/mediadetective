@@ -282,7 +282,9 @@
   fetch("./learning.json")
     .then((res) => (res.ok ? res.json() : Promise.reject()))
     .then((data) => {
-      learningData = { ...FALLBACK_LEARNING_DATA, ...data };
+      if (data && typeof data === "object") {
+        learningData = { ...FALLBACK_LEARNING_DATA, ...data };
+      }
     })
     .catch(() => {
       learningData = FALLBACK_LEARNING_DATA;
@@ -396,6 +398,7 @@
     progress: { m1: false, m2: false, m3: false },
     m1Read: [],
     m2Learned: [],
+    m3Mastered: [],
     musicEnabled: false,
     sfxEnabled: true
   };
@@ -411,11 +414,13 @@
   function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved) {
+      if (saved && typeof saved === "object") {
         state = {
+          ...saved,
           progress: { m1: false, m2: false, m3: false, ...(saved.progress || {}) },
           m1Read: Array.isArray(saved.m1Read) ? saved.m1Read : [],
           m2Learned: Array.isArray(saved.m2Learned) ? saved.m2Learned : [],
+          m3Mastered: Array.isArray(saved.m3Mastered) ? saved.m3Mastered : [],
           musicEnabled: Boolean(saved.musicEnabled),
           sfxEnabled: saved.sfxEnabled !== undefined ? Boolean(saved.sfxEnabled) : true
         };
@@ -1862,6 +1867,7 @@
     state.progress = { m1: false, m2: false, m3: false };
     state.m1Read = [];
     state.m2Learned = [];
+    state.m3Mastered = [];
     saveState();
     sfx.warn();
     renderM2();
