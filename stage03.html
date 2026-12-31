@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第3站：通用辨別與溯源 — 媒體偵探 Media Detective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stage03.css" />
+</head>
+<body>
+  <!-- 全域頂部工具列 -->
+  <header class="app-toolbar">
+    <div class="toolbar-title" id="btnHomeLogo" title="回到首頁（連點 5 次可開關開發者模式）">
+      媒體偵探 <span class="en-sub">Media Detective</span>
+      <span class="dev-badge hidden" id="devBadge">DEV</span>
+    </div>
+    <button class="toolbar-gear-btn" id="btnToolbarOptions" aria-label="開啟選項">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- 視窗主容器 -->
+  <main class="app-viewport">
+    <!-- 第3站：通用辨別與溯源 -->
+    <section id="view-m3" class="view active">
+      <div class="page-inner">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">第3站 · 偵探工具實戰訓練場</div>
+            <h2>通用辨別與溯源</h2>
+            <p class="page-desc">點擊下方三張工具卡完成實作演練（文中帶有虛線底線的詞彙可點擊查看白話解釋）。</p>
+          </div>
+          <button class="btn-outline" data-back-select>← 返回選擇頁</button>
+        </div>
+
+        <div class="m3-progress-bar-wrap">
+          <span id="m3ProgressText">實戰訓練進度：0 / 3</span>
+          <div class="progress-track"><div class="progress-fill" id="m3ProgressFill"></div></div>
+        </div>
+
+        <div class="m3-grid">
+          <article class="m3-card" data-tool="sift" id="card-sift">
+            <div class="m3-card-top">
+              <span class="m3-icon">🧭</span>
+              <span class="m3-badge" id="badge-sift">尚未演練</span>
+            </div>
+            <h3>SIFT 四步驟查證法</h3>
+            <p>遇到可疑貼文別急著轉發！透過「停、查、找、溯」四步驟快速過濾假消息。</p>
+            <div class="m3-card-cta">點擊進入 4 步驟闖關 →</div>
+          </article>
+
+          <article class="m3-card" data-tool="image" id="card-image">
+            <div class="m3-card-top">
+              <span class="m3-icon">🖼️</span>
+              <span class="m3-badge" id="badge-image">尚未演練</span>
+            </div>
+            <h3>反向圖片搜尋</h3>
+            <p>有圖不一定有真相！用「以圖搜圖」揭穿舊圖重發與移花接木的視覺陷阱。</p>
+            <div class="m3-card-cta">點擊進入搜圖實戰 →</div>
+          </article>
+
+          <article class="m3-card" data-tool="doi" id="card-doi">
+            <div class="m3-card-top">
+              <span class="m3-icon">🔬</span>
+              <span class="m3-badge" id="badge-doi">尚未演練</span>
+            </div>
+            <h3>DOI 原始研究查詢</h3>
+            <p>看到「最新研究指出」先別慌！查核 DOI 原始論文，揪出以偏概全的誇大報導。</p>
+            <div class="m3-card-cta">點擊進入論文查證 →</div>
+          </article>
+        </div>
+
+        <div class="stage-footer-actions">
+          <button class="game-btn btn-success hidden" id="btnFinishM3">🎉 三項工具全數掌握！完成本站並返回</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 版權滾動頁 -->
+    <section id="view-credits" class="view">
+      <div class="credits-screen">
+        <div class="credits-track" id="creditsTrack">
+          <h2>媒體偵探 Media Detective</h2>
+          <p class="credits-role">專案企劃與介面設計</p>
+          <p class="credits-name">媒體識讀專題團隊</p>
+          <p class="credits-role">開發工具</p>
+          <p class="credits-name">HTML5 / CSS3 / JavaScript / Electron</p>
+          <p class="credits-role">音效與視覺</p>
+          <p class="credits-name">Web Audio API / Canvas 互動視覺化</p>
+          <p class="credits-role">版本資訊</p>
+          <p class="credits-name">v2.3 RWD 視窗化互動版</p>
+          <p class="credits-end">感謝遊玩與學習</p>
+        </div>
+        <button class="game-btn btn-secondary credits-back-btn" id="btnCloseCredits">返回</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 浮動視窗：第3站 工具實戰訓練 -->
+  <div class="modal-backdrop hidden" id="toolModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-scrollable modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" id="modalEyebrow">工具訓練</div>
+          <h2 id="modalTitle">標題</h2>
+        </div>
+        <button class="modal-close" id="btnCloseModal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-scroll-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 選項列表彈窗 -->
+  <div class="modal-backdrop hidden" id="optionsModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>選項設定</h2>
+        <button class="modal-close" id="btnCloseOptions" aria-label="關閉">×</button>
+      </div>
+      <div class="options-list">
+        <label class="option-item">
+          <span>背景音樂</span>
+          <input type="checkbox" id="toggleMusic" class="switch-input" />
+          <span class="switch-ui"></span>
+        </label>
+        <label class="option-item">
+          <span>介面音效</span>
+          <input type="checkbox" id="toggleSfx" class="switch-input" checked />
+          <span class="switch-ui"></span>
+        </label>
+        <button class="option-action-btn danger" id="btnResetProgress">重置遊戲進度</button>
+        <button class="option-action-btn link" id="btnOpenCredits">版權滾動頁 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 術語解釋 Toast -->
+  <div class="term-toast hidden" id="termToast"></div>
+
+  <!-- 開發者模式／提示 Toast -->
+  <div class="dev-toast hidden" id="devToast"></div>
+
+  <script src="stage03.js"></script>
+</body>
+</html>

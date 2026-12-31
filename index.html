@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 全域頂部工具列（所有頁面皆可見） -->
+  <!-- 全域頂部工具列 -->
   <header class="app-toolbar">
     <div class="toolbar-title" id="btnHomeLogo" title="回到首頁（連點 5 次可開關開發者模式）">
       媒體偵探 <span class="en-sub">Media Detective</span>
@@ -25,7 +25,7 @@
 
   <!-- 視窗主容器 -->
   <main class="app-viewport">
-    <!-- 頁面 1：首頁（遊戲式啟動畫面） -->
+    <!-- 首頁（遊戲式啟動畫面） -->
     <section id="view-home" class="view active">
       <div class="hero-bg"></div>
       <div class="hero-overlay"></div>
@@ -43,125 +43,7 @@
       </div>
     </section>
 
-    <!-- 頁面 2：站點選擇頁面 -->
-    <section id="view-select" class="view">
-      <div class="select-layout">
-        <div class="top-modules-row">
-          <button class="module-btn" data-module="m1">
-            <span class="module-tag">第1站</span>
-            <span class="module-name">媒體識讀重要性</span>
-            <span class="module-status" id="status-m1">未完成</span>
-          </button>
-
-          <button class="module-btn" data-module="m2">
-            <span class="module-tag">第2站</span>
-            <span class="module-name">相關理論</span>
-            <span class="module-status" id="status-m2">未完成</span>
-          </button>
-
-          <button class="module-btn" data-module="m3">
-            <span class="module-tag">第3站</span>
-            <span class="module-name">通用辨別與溯源</span>
-            <span class="module-status" id="status-m3">未完成</span>
-          </button>
-        </div>
-
-        <div class="final-zone locked" id="finalZone">
-          <button class="final-btn" id="btnFinalChallenge">
-            <span id="finalBtnLabel">最終任務</span>
-            <span class="final-sub" id="finalSubText">需完成上方三個站點後解鎖</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 頁面 3：第1站 媒體識讀重要性 -->
-    <section id="view-m1" class="view">
-      <div class="page-inner">
-        <div class="page-header">
-          <div>
-            <div class="eyebrow">第1站</div>
-            <h2>媒體識讀重要性</h2>
-            <p class="page-desc">點擊下方四張卡片了解現代資訊陷阱。全部看完後，將解鎖思維對照表。</p>
-          </div>
-          <button class="btn-outline" data-back-select>← 返回選擇頁</button>
-        </div>
-
-        <div class="m1-grid" id="m1Grid"></div>
-
-        <div class="m1-bottom-area">
-          <div class="m1-progress-text" id="m1ProgressText">閱讀進度：0 / 4</div>
-          <button class="game-btn btn-primary hidden" id="btnRevealCompare">查看：直覺判斷 vs. 媒體偵探思維</button>
-
-          <div class="compare-panel hidden" id="comparePanel">
-            <h3>快速對照：直覺判斷 vs. 媒體偵探思維</h3>
-            <div class="compare-grid">
-              <div class="compare-item bad-side">
-                <strong>✕ 一般直覺判斷</strong>
-                <ul>
-                  <li>「這張圖轉發破萬，應該是真的吧？」</li>
-                  <li>「我覺得這帳號看起來怪怪的，一定是假消息！」</li>
-                  <li>只看單一截圖或金句，就直接按分享轉傳。</li>
-                </ul>
-              </div>
-              <div class="compare-item good-side">
-                <strong>✓ 媒體偵探思維</strong>
-                <ul>
-                  <li>「先停一下，這則資訊的原始來源是誰？」</li>
-                  <li>「雖然很可疑，但我目前有找到直接反證嗎？」</li>
-                  <li>先做交叉比對、查時間與脈絡，證據不足就保留判斷。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="stage-footer-actions">
-              <button class="game-btn btn-success" id="btnCompleteM1">完成本站並返回</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 頁面 4：第2站 相關理論 -->
-    <section id="view-m2" class="view">
-      <div class="page-inner">
-        <div class="page-header">
-          <div>
-            <div class="eyebrow">第2站</div>
-            <h2>相關理論（共 9 張互動卡）</h2>
-            <p class="page-desc">點擊卡片開啟詳細說明與 Canvas 互動小遊戲，按下「我了解了」才會標記為已學會。</p>
-          </div>
-          <button class="btn-outline" data-back-select>← 返回選擇頁</button>
-        </div>
-
-        <div class="m2-progress-bar-wrap">
-          <span id="m2ProgressText">已學會：0 / 9</span>
-          <div class="progress-track"><div class="progress-fill" id="m2ProgressFill"></div></div>
-        </div>
-
-        <div class="m2-grid" id="m2Grid"></div>
-
-        <div class="stage-footer-actions">
-          <button class="game-btn btn-success hidden" id="btnCompleteM2">全部學會！完成本站並返回</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 頁面 5：第3站與最終任務佔位頁 -->
-    <section id="view-module" class="view">
-      <div class="module-stage">
-        <div class="module-stage-card">
-          <div class="eyebrow" id="moduleStageEyebrow">站點</div>
-          <h2 id="moduleStageTitle">單元標題</h2>
-          <p id="moduleStageDesc">這裡將放置該單元的互動教材內容。</p>
-          <div class="stage-actions">
-            <button class="game-btn btn-secondary" data-back-select>返回選擇頁面</button>
-            <button class="game-btn btn-success" id="btnCompleteModule">完成本站並返回</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 頁面 6：版權滾動頁 -->
+    <!-- 版權滾動頁 -->
     <section id="view-credits" class="view">
       <div class="credits-screen">
         <div class="credits-track" id="creditsTrack">
@@ -180,68 +62,6 @@
       </div>
     </section>
   </main>
-
-  <!-- 浮動視窗：第1站 詳情 -->
-  <div class="modal-backdrop hidden" id="m1Modal" role="dialog" aria-modal="true">
-    <div class="modal-card modal-sm">
-      <div class="modal-header">
-        <div>
-          <div class="eyebrow" id="m1ModalTag"></div>
-          <h2 id="m1ModalTitle"></h2>
-        </div>
-        <button class="modal-close" id="btnCloseM1Modal" aria-label="關閉">×</button>
-      </div>
-      <p class="modal-body-text" id="m1ModalDesc"></p>
-      <div class="modal-footer-right">
-        <button class="game-btn btn-primary" id="btnOkM1Modal">關閉</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 浮動視窗：第2站 相關理論（可滾動 + Canvas 互動小遊戲） -->
-  <div class="modal-backdrop hidden" id="m2Modal" role="dialog" aria-modal="true">
-    <div class="modal-card modal-scrollable">
-      <div class="modal-header">
-        <div>
-          <div class="eyebrow" id="m2ModalNum"></div>
-          <h2 id="m2ModalTitle"></h2>
-          <div class="modal-subtitle" id="m2ModalEn"></div>
-        </div>
-        <button class="modal-close" id="btnCloseM2Modal" aria-label="關閉">×</button>
-      </div>
-
-      <div class="modal-scroll-body">
-        <div class="info-block">
-          <h4>詳細說明</h4>
-          <p id="m2ModalDesc"></p>
-        </div>
-        <div class="info-block example-block">
-          <h4>生活例子</h4>
-          <p id="m2ModalExample"></p>
-        </div>
-
-        <div class="canvas-lab">
-          <div class="canvas-lab-head">
-            <h4>互動實驗室</h4>
-            <span class="canvas-hint" id="canvasHint"></span>
-          </div>
-          <div class="canvas-status-line hidden" id="canvasStatusLine"></div>
-          <div class="canvas-wrap">
-            <canvas id="theoryCanvas" width="520" height="260"></canvas>
-          </div>
-          <div class="canvas-progress-wrap hidden" id="canvasProgressWrap">
-            <span id="canvasProgressLabel">進度：0%</span>
-            <div class="progress-track"><div class="progress-fill" id="canvasProgressFill"></div></div>
-          </div>
-          <div class="canvas-controls" id="canvasControls"></div>
-        </div>
-      </div>
-
-      <div class="modal-footer-center">
-        <button class="game-btn btn-success" id="btnMarkLearned">我了解了</button>
-      </div>
-    </div>
-  </div>
 
   <!-- 選項列表彈窗 -->
   <div class="modal-backdrop hidden" id="optionsModal">
@@ -267,18 +87,7 @@
     </div>
   </div>
 
-  <!-- 未解鎖警告彈窗 -->
-  <div class="modal-backdrop hidden" id="warningModal">
-    <div class="modal-card modal-sm warning-card">
-      <div class="modal-header">
-        <h2>尚未解鎖</h2>
-      </div>
-      <p class="warning-text">請學習完所有知識後再挑戰！</p>
-      <button class="game-btn btn-warning-ok" id="btnCloseWarning">我知道了</button>
-    </div>
-  </div>
-
-  <!-- 開發者模式提示 Toast -->
+  <!-- 開發者模式／提示 Toast -->
   <div class="dev-toast hidden" id="devToast"></div>
 
   <script src="script.js"></script>

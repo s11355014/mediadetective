@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>站點選擇 — 媒體偵探 Media Detective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="seclect.css" />
+</head>
+<body>
+  <!-- 全域頂部工具列 -->
+  <header class="app-toolbar">
+    <div class="toolbar-title" id="btnHomeLogo" title="回到首頁（連點 5 次可開關開發者模式）">
+      媒體偵探 <span class="en-sub">Media Detective</span>
+      <span class="dev-badge hidden" id="devBadge">DEV</span>
+    </div>
+    <button class="toolbar-gear-btn" id="btnToolbarOptions" aria-label="開啟選項">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- 視窗主容器 -->
+  <main class="app-viewport">
+    <!-- 站點選擇頁面 -->
+    <section id="view-select" class="view active">
+      <div class="select-layout">
+        <div class="top-modules-row">
+          <button class="module-btn" data-module="m1">
+            <span class="module-tag">第1站</span>
+            <span class="module-name">媒體識讀重要性</span>
+            <span class="module-status" id="status-m1">未完成</span>
+          </button>
+
+          <button class="module-btn" data-module="m2">
+            <span class="module-tag">第2站</span>
+            <span class="module-name">相關理論</span>
+            <span class="module-status" id="status-m2">未完成</span>
+          </button>
+
+          <button class="module-btn" data-module="m3">
+            <span class="module-tag">第3站</span>
+            <span class="module-name">通用辨別與溯源</span>
+            <span class="module-status" id="status-m3">未完成</span>
+          </button>
+        </div>
+
+        <div class="final-zone locked" id="finalZone">
+          <button class="final-btn" id="btnFinalChallenge">
+            <span id="finalBtnLabel">最終任務</span>
+            <span class="final-sub" id="finalSubText">需完成上方三個站點後解鎖</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第3站與最終任務佔位頁 -->
+    <section id="view-module" class="view">
+      <div class="module-stage">
+        <div class="module-stage-card">
+          <div class="eyebrow" id="moduleStageEyebrow">站點</div>
+          <h2 id="moduleStageTitle">單元標題</h2>
+          <p id="moduleStageDesc">這裡將放置該單元的互動教材內容。</p>
+          <div class="stage-actions">
+            <button class="game-btn btn-secondary" data-back-select>返回選擇頁面</button>
+            <button class="game-btn btn-success" id="btnCompleteModule">完成本站並返回</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 版權滾動頁 -->
+    <section id="view-credits" class="view">
+      <div class="credits-screen">
+        <div class="credits-track" id="creditsTrack">
+          <h2>媒體偵探 Media Detective</h2>
+          <p class="credits-role">專案企劃與介面設計</p>
+          <p class="credits-name">媒體識讀專題團隊</p>
+          <p class="credits-role">開發工具</p>
+          <p class="credits-name">HTML5 / CSS3 / JavaScript / Electron</p>
+          <p class="credits-role">音效與視覺</p>
+          <p class="credits-name">Web Audio API / Canvas 互動視覺化</p>
+          <p class="credits-role">版本資訊</p>
+          <p class="credits-name">v2.3 RWD 視窗化互動版</p>
+          <p class="credits-end">感謝遊玩與學習</p>
+        </div>
+        <button class="game-btn btn-secondary credits-back-btn" id="btnCloseCredits">返回</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 選項列表彈窗 -->
+  <div class="modal-backdrop hidden" id="optionsModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>選項設定</h2>
+        <button class="modal-close" id="btnCloseOptions" aria-label="關閉">×</button>
+      </div>
+      <div class="options-list">
+        <label class="option-item">
+          <span>背景音樂</span>
+          <input type="checkbox" id="toggleMusic" class="switch-input" />
+          <span class="switch-ui"></span>
+        </label>
+        <label class="option-item">
+          <span>介面音效</span>
+          <input type="checkbox" id="toggleSfx" class="switch-input" checked />
+          <span class="switch-ui"></span>
+        </label>
+        <button class="option-action-btn danger" id="btnResetProgress">重置遊戲進度</button>
+        <button class="option-action-btn link" id="btnOpenCredits">版權滾動頁 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 未解鎖警告彈窗 -->
+  <div class="modal-backdrop hidden" id="warningModal">
+    <div class="modal-card modal-sm warning-card">
+      <div class="modal-header">
+        <h2>尚未解鎖</h2>
+      </div>
+      <p class="warning-text">請學習完所有知識後再挑戰！</p>
+      <button class="game-btn btn-warning-ok" id="btnCloseWarning">我知道了</button>
+    </div>
+  </div>
+
+  <!-- 開發者模式／提示 Toast -->
+  <div class="dev-toast hidden" id="devToast"></div>
+
+  <script src="seclect.js"></script>
+</body>
+</html>

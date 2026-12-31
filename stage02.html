@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第2站：相關理論 — 媒體偵探 Media Detective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stage02.css" />
+</head>
+<body>
+  <!-- 全域頂部工具列 -->
+  <header class="app-toolbar">
+    <div class="toolbar-title" id="btnHomeLogo" title="回到首頁（連點 5 次可開關開發者模式）">
+      媒體偵探 <span class="en-sub">Media Detective</span>
+      <span class="dev-badge hidden" id="devBadge">DEV</span>
+    </div>
+    <button class="toolbar-gear-btn" id="btnToolbarOptions" aria-label="開啟選項">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- 視窗主容器 -->
+  <main class="app-viewport">
+    <!-- 第2站：相關理論 -->
+    <section id="view-m2" class="view active">
+      <div class="page-inner">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">第2站</div>
+            <h2>相關理論（共 9 張互動卡）</h2>
+            <p class="page-desc">點擊卡片開啟詳細說明與 Canvas 互動小遊戲，按下「我了解了」才會標記為已學會。</p>
+          </div>
+          <button class="btn-outline" data-back-select>← 返回選擇頁</button>
+        </div>
+
+        <div class="m2-progress-bar-wrap">
+          <span id="m2ProgressText">已學會：0 / 9</span>
+          <div class="progress-track"><div class="progress-fill" id="m2ProgressFill"></div></div>
+        </div>
+
+        <div class="m2-grid" id="m2Grid"></div>
+
+        <div class="stage-footer-actions">
+          <button class="game-btn btn-success hidden" id="btnCompleteM2">全部學會！完成本站並返回</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 版權滾動頁 -->
+    <section id="view-credits" class="view">
+      <div class="credits-screen">
+        <div class="credits-track" id="creditsTrack">
+          <h2>媒體偵探 Media Detective</h2>
+          <p class="credits-role">專案企劃與介面設計</p>
+          <p class="credits-name">媒體識讀專題團隊</p>
+          <p class="credits-role">開發工具</p>
+          <p class="credits-name">HTML5 / CSS3 / JavaScript / Electron</p>
+          <p class="credits-role">音效與視覺</p>
+          <p class="credits-name">Web Audio API / Canvas 互動視覺化</p>
+          <p class="credits-role">版本資訊</p>
+          <p class="credits-name">v2.3 RWD 視窗化互動版</p>
+          <p class="credits-end">感謝遊玩與學習</p>
+        </div>
+        <button class="game-btn btn-secondary credits-back-btn" id="btnCloseCredits">返回</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 浮動視窗：第2站 相關理論（可滾動 + Canvas 互動小遊戲） -->
+  <div class="modal-backdrop hidden" id="m2Modal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-scrollable">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" id="m2ModalNum"></div>
+          <h2 id="m2ModalTitle"></h2>
+          <div class="modal-subtitle" id="m2ModalEn"></div>
+        </div>
+        <button class="modal-close" id="btnCloseM2Modal" aria-label="關閉">×</button>
+      </div>
+
+      <div class="modal-scroll-body">
+        <div class="info-block">
+          <h4>詳細說明</h4>
+          <p id="m2ModalDesc"></p>
+        </div>
+        <div class="info-block example-block">
+          <h4>生活例子</h4>
+          <p id="m2ModalExample"></p>
+        </div>
+
+        <div class="canvas-lab">
+          <div class="canvas-lab-head">
+            <h4>互動實驗室</h4>
+            <span class="canvas-hint" id="canvasHint"></span>
+          </div>
+          <div class="canvas-status-line hidden" id="canvasStatusLine"></div>
+          <div class="canvas-wrap">
+            <canvas id="theoryCanvas" width="520" height="260"></canvas>
+          </div>
+          <div class="canvas-progress-wrap hidden" id="canvasProgressWrap">
+            <span id="canvasProgressLabel">進度：0%</span>
+            <div class="progress-track"><div class="progress-fill" id="canvasProgressFill"></div></div>
+          </div>
+          <div class="canvas-controls" id="canvasControls"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer-center">
+        <button class="game-btn btn-success" id="btnMarkLearned">我了解了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 選項列表彈窗 -->
+  <div class="modal-backdrop hidden" id="optionsModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>選項設定</h2>
+        <button class="modal-close" id="btnCloseOptions" aria-label="關閉">×</button>
+      </div>
+      <div class="options-list">
+        <label class="option-item">
+          <span>背景音樂</span>
+          <input type="checkbox" id="toggleMusic" class="switch-input" />
+          <span class="switch-ui"></span>
+        </label>
+        <label class="option-item">
+          <span>介面音效</span>
+          <input type="checkbox" id="toggleSfx" class="switch-input" checked />
+          <span class="switch-ui"></span>
+        </label>
+        <button class="option-action-btn danger" id="btnResetProgress">重置遊戲進度</button>
+        <button class="option-action-btn link" id="btnOpenCredits">版權滾動頁 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 開發者模式／提示 Toast -->
+  <div class="dev-toast hidden" id="devToast"></div>
+
+  <script src="stage02.js"></script>
+</body>
+</html>
